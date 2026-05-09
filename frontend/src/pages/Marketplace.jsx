@@ -11,7 +11,7 @@ const Marketplace = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
       setProducts(data);
     };
     fetchProducts();

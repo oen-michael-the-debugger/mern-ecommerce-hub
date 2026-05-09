@@ -21,12 +21,12 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchProductData = async () => {
       try {
-        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products/${id}`);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products/${id}`);
         setProduct(data);
         setMainImage(data.image);
 
         // Fetch related products
-        const { data: allProducts } = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+        const { data: allProducts } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
         const related = allProducts
           .filter(p => p.category === data.category && p._id !== id)
           .slice(0, 4);

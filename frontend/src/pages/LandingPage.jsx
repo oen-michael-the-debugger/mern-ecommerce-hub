@@ -31,7 +31,7 @@ const LandingPage = () => {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
         setFeaturedProducts(data.slice(0, 4));
       } catch (err) {
         console.error("Failed to fetch featured gear", err);

@@ -20,7 +20,7 @@ const Dashboard = () => {
     const fetchOrders = async () => {
       try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
-        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/orders/myorders`, config);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/orders/myorders`, config);
         setOrders(data);
       } catch (err) {
         console.error("Error fetching orders", err);

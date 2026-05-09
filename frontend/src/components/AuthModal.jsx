@@ -104,7 +104,7 @@ const AuthModal = ({ isOpen, onClose }) => {
     const endpoint = isLogin ? 'login' : 'register';
     
     try {
-      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/users/${endpoint}`, formData);
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/${endpoint}`, formData);
       
       setAuth(data.user, data.token);
       onClose(); // Close modal on success

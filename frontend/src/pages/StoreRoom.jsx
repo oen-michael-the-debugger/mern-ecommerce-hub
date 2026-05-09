@@ -9,7 +9,7 @@ const StoreRoom = () => {
 
   useEffect(() => {
     const fetchStoreProducts = async () => {
-      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
       // Filter products to only show ones matching this store
       const storeItems = data.filter(p => p.storeName === storeName);
       setProducts(storeItems);

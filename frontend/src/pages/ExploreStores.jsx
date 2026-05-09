@@ -12,7 +12,7 @@ const ExploreStores = () => {
 
   useEffect(() => {
     setLoading(true);
-    axios.get(`${import.meta.env.VITE_API_URL}/products/stores`)
+    axios.get(`${import.meta.env.VITE_API_URL}/api/products/stores`)
       .then(res => {
         setStores(res.data);
         setLoading(false);

@@ -42,7 +42,7 @@ const SellerHub = () => {
   const fetchMyProducts = async () => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-    const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products/mystore`, config);
+    const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/products/mystore`, config);
       setProducts(data);
     } catch (err) {
       console.error("Error fetching products", err);
@@ -113,7 +113,7 @@ const SellerHub = () => {
         specs: formData.specs.filter(s => s.label.trim() !== '' && s.value.trim() !== '')
       };
 
-      await axios.post(`${import.meta.env.VITE_API_URL}/products`, payload, config);
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/products`, payload, config);
       
       // Reset Form
       setFormData({
@@ -132,7 +132,7 @@ const SellerHub = () => {
     if (!window.confirm("Delete this listing?")) return;
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`${import.meta.env.VITE_API_URL}/products/${id}`, config);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/products/${id}`, config);
       fetchMyProducts();
     } catch (err) {
       alert("Delete failed");

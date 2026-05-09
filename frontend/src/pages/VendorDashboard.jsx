@@ -20,7 +20,7 @@ const VendorDashboard = () => {
     const fetchStats = async () => {
       try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
-        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/orders/seller-stats`, config);
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/orders/seller-stats`, config);
         setStats(data);
       } catch (err) {
         console.error("Vendor fetch error", err);

@@ -59,7 +59,7 @@ const Checkout = () => {
         headers: { Authorization: `Bearer ${token}` }
       };
 
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/orders`, orderData, config);
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/orders`, orderData, config);
       
       if (response.status === 201) {
         clearCart();
